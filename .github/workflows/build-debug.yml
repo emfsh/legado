@@ -38,6 +38,16 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.5.0
 
+      - name: Bump minSdk for dexing
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          # debug 构建 minifyEnabled=false，D8 直接 dex 时不允许
+          # htmlunit-core-js 的 MethodHandle.invoke（要求 min-api >= 26）。
+          # release 构建由 R8 脱糖所以不受影响；这里只在 CI 内临时抬到 26，
+          # 不修改仓库中的源码，产物 minSdk=26（Android 8.0+）。
+          sed -i 's/minSdk 23/minSdk 26/' app/build.gradle
+          grep -n 'minSdk' app/build.gradle
+
       - name: Build Debug APK
         env:
           GRADLE_OPTS: '-Xmx4g -Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false'
