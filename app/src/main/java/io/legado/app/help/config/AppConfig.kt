@@ -466,6 +466,16 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
             appCtx.putPrefBoolean(PreferKey.ttsFollowSys, value)
         }
 
+    /**
+     * 朗读不跟随页面：开启后翻页、切换章节都不会打断朗读，
+     * 朗读继续在后台读取下一章，页面可自由浏览。
+     */
+    var readAloudDetachPage: Boolean
+        get() = appCtx.getPrefBoolean(PreferKey.readAloudDetachPage, false)
+        set(value) {
+            appCtx.putPrefBoolean(PreferKey.readAloudDetachPage, value)
+        }
+
     val noAnimScrollPage: Boolean
         get() = appCtx.getPrefBoolean(PreferKey.noAnimScrollPage, false)
 

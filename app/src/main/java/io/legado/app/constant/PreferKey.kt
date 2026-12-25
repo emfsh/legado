@@ -77,6 +77,7 @@ object PreferKey {
     const val readAloudControlsY = "readAloudControlsY"
     const val ttsEngine = "appTtsEngine"
     const val ttsFollowSys = "ttsFollowSys"
+    const val readAloudDetachPage = "readAloudDetachPage"
     const val ttsSpeechRate = "ttsSpeechRate"
     const val prevKeys = "prevKeyCodes"
     const val nextKeys = "nextKeyCodes"

@@ -1,5 +1,7 @@
 package io.legado.app.service
 
+import io.legado.app.help.config.AppConfig
+
 class SpeechFollowState {
 
     enum class NextChapterDecision {
@@ -8,15 +10,22 @@ class SpeechFollowState {
         Stop
     }
 
-    var followReadAloudPosition: Boolean = true
-        private set
+    /** 手动翻页造成的临时脱离，仅当未开启“朗读不跟随页面”时有效 */
+    private var manualDetached = false
+
+    /**
+     * 可见页面是否跟随朗读进度。
+     * 用户开启“朗读不跟随页面”后恒为 false，朗读在后台继续、页面不动。
+     */
+    val followReadAloudPosition: Boolean
+        get() = !AppConfig.readAloudDetachPage && !manualDetached
 
     fun detachForManualNavigation() {
-        followReadAloudPosition = false
+        manualDetached = true
     }
 
     fun restoreForNewSpeechSession() {
-        followReadAloudPosition = true
+        manualDetached = false
     }
 
     fun shouldSyncSpeechNavigation(): Boolean {

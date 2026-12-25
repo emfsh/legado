@@ -274,6 +274,7 @@
     <string name="share">分享</string>
     <string name="share_app">软件分享</string>
     <string name="flow_sys">跟随系统</string>
+    <string name="detach_page">不跟随页面（后台继续朗读）</string>
     <string name="add">添加</string>
     <string name="import_book_source">导入书源</string>
     <string name="import_local">本地导入</string>

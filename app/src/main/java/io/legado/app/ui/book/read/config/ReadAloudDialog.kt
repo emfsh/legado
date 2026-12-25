@@ -83,6 +83,7 @@ class ReadAloudDialog : BaseDialogFragment(R.layout.dialog_read_aloud),
             ivSetting.setColorFilter(textColor)
             tvSetting.setTextColor(textColor)
             cbTtsFollowSys.setTextColor(textColor)
+            cbDetachPage.setTextColor(textColor)
             ivEngine.setColorFilter(textColor)
             tvEngineName.setTextColor(textColor)
             ivImmersiveListen.setColorFilter(textColor)
@@ -97,11 +98,19 @@ class ReadAloudDialog : BaseDialogFragment(R.layout.dialog_read_aloud),
         upEngineName()
         upStopText()
         cbTtsFollowSys.isChecked = requireContext().getPrefBoolean("ttsFollowSys", true)
+        cbDetachPage.isChecked = AppConfig.readAloudDetachPage
         upTtsSpeechRateEnabled(!cbTtsFollowSys.isChecked)
         upSeekTimer()
     }
 
     private fun initEvent() = binding.run {
+        cbDetachPage.setOnCheckedChangeListener { _, isChecked ->
+            AppConfig.readAloudDetachPage = isChecked
+            if (BaseReadAloudService.isRun) {
+                if (isChecked) ReadAloud.detachReadAloudFollow()
+                else ReadAloud.restoreReadAloudFollow()
+            }
+        }
         llMainMenu.setOnClickListener {
             callBack?.showMenuBar()
             dismissAllowingStateLoss()
